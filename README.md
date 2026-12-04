@@ -73,8 +73,8 @@ The three larger files can't be told apart. Most of the swing is the invoice tas
 
 ## More
 
-- **Free 2-page cheat sheet** with the full memory tables: https://sealeycraft8.gumroad.com/l/will-it-fit
-- **The full pack** ($9): guide, a setup script that checks the fit per pool, downloads llama.cpp and the model with SHA-256 checks and writes double-click launchers, the benchmark client, and the logs of every run: https://sealeycraft8.gumroad.com/l/local-llm-mini-pc
+- **Free 2-page cheat sheet** with the full memory tables: https://tegridyreporanch.gumroad.com/l/will-it-fit
+- **The full pack** ($9): guide, a setup script that checks the fit per pool, downloads llama.cpp and the model with SHA-256 checks and writes double-click launchers, the benchmark client, and the logs of every run: https://tegridyreporanch.gumroad.com/l/local-llm-mini-pc
 
 One machine, one model family, one driver. Issues with your own numbers are welcome; other iGPUs especially.
 

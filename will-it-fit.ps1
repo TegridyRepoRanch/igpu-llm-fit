@@ -7,7 +7,7 @@ Reads two numbers from Windows, does the sum from the "Will it fit?" sheet, chan
 
 Room  = (dedicated + half of visible RAM) x 0.95 - graphics memory already in use
 Needs = file + 0.75 GiB + 0.025 GiB per 1K context   (MTP draft head on; about 0.7 less with it off)
-Measured on one Radeon 890M / 32 GB machine. Anything within 0.5 GiB of the line is a coin flip: what the desktop holds moves by that much.
+Measured on one Radeon 890M / 32 GB machine. Anything within 0.5 GiB of the line is a coin flip, because what the desktop holds moves by that much.
 #>
 param(
     [int]$Context = 32768,

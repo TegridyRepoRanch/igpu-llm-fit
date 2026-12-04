@@ -1,6 +1,6 @@
 # Qwen3.6-35B-A3B on a Radeon 890M (Windows, 32 GB): will it fit, and how fast
 
-A 35B mixture-of-experts model (3B active per token) runs at **33-38 tok/s** on a Ryzen AI 9 HX 470 mini PC's integrated graphics, on Windows, with llama.cpp on Vulkan. The hard part isn't speed, it's memory. This repo has the numbers and a small script that tells you which file fits on your machine before you download 20 GB.
+Qwen3.6-35B-A3B, a 35B mixture-of-experts model with 3B active per token, runs at 33-38 tok/s on the integrated graphics of a Ryzen AI 9 HX 470 mini PC, on Windows, with llama.cpp on Vulkan. Getting that speed was the easy part. Most of my time went into working out which files fit in memory, so this repo has those numbers and a small script that tells you which file fits on your machine before you download 20 GB.
 
 ## Check your machine
 
@@ -20,14 +20,16 @@ UD-Q4_K_S      19.92   21.47     0.29  too close to call
 UD-Q4_K_M      21.11   22.66    -0.90  will not load
 ```
 
-Those verdicts match what happened: Q4_K_M at 32K failed twice with `ErrorOutOfDeviceMemory`, Q4_K_S loaded alone but died when another program held 3.5 GiB of graphics memory.
+Those verdicts match what happened. Q4_K_M at 32K failed twice with `ErrorOutOfDeviceMemory`, and Q4_K_S loaded on its own but died when another program held 3.5 GiB of graphics memory.
 
 ## The sum
 
-On Windows an integrated GPU has two pools: the dedicated amount set in the BIOS, and a shared pool that is half of the RAM Windows can still see.
+On Windows an integrated GPU has two pools, the dedicated amount set in the BIOS and a shared pool that's half of the RAM Windows can still see.
 
-- **Room** = (dedicated + half of visible RAM) x 0.95 - graphics memory already in use
-- **A load needs** = file + 0.75 GiB + 25 MB per 1K context (MTP draft head on; about 0.7 GiB less with it off)
+```
+Room        = (dedicated + half of visible RAM) x 0.95 - graphics memory already in use
+Load needs  = file + 0.75 GiB + 25 MB per 1K context   (MTP draft head on, about 0.7 GiB less with it off)
+```
 
 | Dedicated setting (32 GB machine) | Windows sees | Room before anything else |
 |---|---|---|
@@ -35,13 +37,13 @@ On Windows an integrated GPU has two pools: the dedicated amount set in the BIOS
 | 16 GB | 15.65 GiB | 22.6 GiB (measured) |
 | 24 GB | 7.65 GiB | 26.4 GiB (arithmetic only) |
 
-Each extra GB of dedicated memory gives the GPU half a GB and takes a whole one from Windows. Whatever lands in the shared pool is your RAM too: at the 16 GB setting the Q4_K_S file left 0.4 GiB free with two browsers open.
+Each extra GB of dedicated memory gives the GPU half a GB and takes a whole one from Windows. Whatever lands in the shared pool is your RAM too, and at the 16 GB setting the Q4_K_S file left 0.4 GiB free with two browsers open.
 
 Don't trust `Win32_VideoController.AdapterRAM` for the dedicated amount. It's a 32-bit field and reads 4.0 with the setting at 16.
 
 ## Speed
 
-Idle machine, 200 tokens out, timed from the client; last column is a 1,200-token answer.
+Idle machine, 200 tokens out, timed from the client. The last column is a 1,200-token answer.
 
 | File | Size | tok/s | Long answer |
 |---|---|---|---|
@@ -69,15 +71,15 @@ Setup: Radeon 890M (driver 32.0.31035.1003), 32 GB, Windows 11, llama.cpp b12858
 | Q3_K_M | 30 | 36 | 36 |
 | Q2_K_XL | 35 | 28 | 28 |
 
-The three larger files can't be told apart. Most of the swing is the invoice tasks: when the model wrote out the sums before the JSON it was right 72 of 76 times; straight to JSON, 7 of 44.
+I can't tell the three larger files apart. Most of the swing is in the invoice tasks. When the model wrote out the sums before the JSON it was right 72 of 76 times, and when it went straight to JSON, 7 of 44.
 
 ## More
 
-- **Free 2-page cheat sheet** with the full memory tables: https://tegridyreporanch.gumroad.com/l/will-it-fit
-- **The full pack** ($9): guide, a setup script that checks the fit per pool, downloads llama.cpp and the model with SHA-256 checks and writes double-click launchers, the benchmark client, and the logs of every run: https://tegridyreporanch.gumroad.com/l/local-llm-mini-pc
+- Free 2-page cheat sheet with the full memory tables: https://tegridyreporanch.gumroad.com/l/will-it-fit
+- The full pack ($9), with the guide, a setup script that checks the fit per pool, downloads llama.cpp and the model with SHA-256 checks and writes double-click launchers, plus the benchmark client and the logs of every run: https://tegridyreporanch.gumroad.com/l/local-llm-mini-pc
 
-One machine, one model family, one driver. Issues with your own numbers are welcome; other iGPUs especially.
+All of this is one machine, one model family and one driver. If you run the script on something else, an issue with your numbers is welcome, other iGPUs especially.
 
 ## License
 
-`will-it-fit.ps1` is MIT. llama.cpp is by ggml-org and contributors; Qwen3.6-35B-A3B is by the Qwen team (Apache-2.0); the GGUF files are unsloth's.
+`will-it-fit.ps1` is MIT. llama.cpp is by ggml-org and contributors, Qwen3.6-35B-A3B is by the Qwen team (Apache-2.0), and the GGUF files are unsloth's.
